@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.9L DG Workflow - 1989 VW T25 Fuel Overhaul</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>3. Suggested Workflow (1.9L DG Engine)</h1>
+      <p>Plumbing, Electric Pump Conversion, Inertia Switch &amp; Oil Pressure Wiring</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="01-shopping-list.html">1. Shopping List</a>
+      <a href="02-gantt-chart.html">2. Gantt Chart</a>
+      <a href="03-workflow-19dg.html" class="active">3. 1.9L DG Workflow</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2>Phase 1: Engine Bay &amp; Fuel Plumbing (1.9L DG)</h2>
+
+      <div class="step-item">
+        <h4>Step 1 &mdash; Remove Mechanical Pump &amp; Fit Blanking Plate</h4>
+        <ul>
+          <li>Unbolt the mechanical fuel pump from the crankcase block (front right of the pulley).</li>
+          <li>Remove the pushrod and fit the blanking plate (<code>021 127 313</code>) with a fresh gasket over the crankcase opening.</li>
+        </ul>
+      </div>
+
+      <div class="step-item">
+        <h4>Step 2 &mdash; Mount Electric Pump &amp; Under-Chassis Filter</h4>
+        <ul>
+          <li>Mount your low-pressure electric pump (2.1&ndash;3.6 PSI) low near the fuel tank / chassis rail.</li>
+          <li>Install the metal inline fuel filter (e.g. <code>WK 613</code>) under the chassis before the pump&mdash;never fit clear plastic filters above hot exhaust manifolds.</li>
+        </ul>
+      </div>
+
+      <div class="step-item">
+        <h4>Step 3 &mdash; Replace All Rubber Hoses with 5.5mm ID E10-Safe Line</h4>
+        <p style="font-size:0.9rem;">Use <strong>DIN 73379-3E</strong> hose and smooth-bore <strong>10&ndash;12mm ABA/Norma clips</strong> on all joins:</p>
+        <ul>
+          <li>Steel chassis hard pipe &rarr; electric pump inlet (via under-chassis filter).</li>
+          <li>Pump outlet &rarr; vapor separator (<code>026 127 177 B</code>) inlet.</li>
+          <li>Vapor separator output &rarr; Pierburg 2E3 / Weber carburettor inlet spigot.</li>
+          <li>Vapor separator return pipe &rarr; chassis return line.</li>
+        </ul>
+      </div>
+
+      <div class="step-item">
+        <h4>Step 4 &mdash; Inspect Carburettor Inlet Bushing</h4>
+        <ul>
+          <li>Check the brass inlet spigot on the Pierburg 2E3 carburettor for looseness. If loose, press it back in with petrol-resistant threadlock or a dedicated repair kit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Phase 2: Dual Safety-Switch Wiring Schematic</h2>
+      <p style="font-size:0.92rem; margin-bottom:0.5rem;">This circuit runs the pump during starter cranking (for fast priming), keeps it running under oil pressure, and cuts power instantly on stall or impact.</p>
+
+      <pre>[ Ignition Live (Term 15) ]
+            │
+    [ Inertia Switch ]  (Mounted vertical on solid metal)
+            │
+   ┌────────┴───────────┐
+   │                    │
+[ Oil Pressure ]   [ Starter Solenoid (Term 50) ]
+[ Switch (NO)  ]        │  (1N4005 diode pointing toward Pin 86)
+   │                    │
+   └────────┬───────────┘
+            │
+     [ Relay Pin 86 ]  (Relay Control Coil Input)</pre>
+
+      <h3>4-Pin 12V 30A Relay Pinout</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Relay Pin</th>
+              <th>Connection</th>
+              <th>Cable Gauge</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pin 30</strong></td>
+              <td>Fused 12V Constant (Battery / Junction box)</td>
+              <td><code>2.0 mm&sup2;</code> (14 AWG)</td>
+              <td>Inline 5A or 7.5A fuse</td>
+            </tr>
+            <tr>
+              <td><strong>Pin 87</strong></td>
+              <td><code>+</code> Positive on Electric Fuel Pump</td>
+              <td><code>2.0 mm&sup2;</code> (14 AWG)</td>
+              <td>Main power output to pump</td>
+            </tr>
+            <tr>
+              <td><strong>Pin 85</strong></td>
+              <td>Earth / Ground to chassis</td>
+              <td><code>1.5 mm&sup2;</code> (16 AWG)</td>
+              <td>Clean bare metal earth point</td>
+            </tr>
+            <tr>
+              <td><strong>Pin 86</strong></td>
+              <td>12V Trigger from Safety Switches</td>
+              <td><code>1.5 mm&sup2;</code> (16 AWG)</td>
+              <td>Feed from Oil + Inertia + Diode bypass</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Phase 3: Ford Inertia Switch (1L2T-9341-AA)</h2>
+      <pre>        [ RESET BUTTON ]
+         ┌────────────┐
+         │   [ 1 ]    │ &lt;-- Common (Feed IN from Ignition Live Term 15)
+         │   [ 2 ]    │ &lt;-- Normally Closed (Feed OUT to Oil Switch / Pin 86)
+         │   [ 3 ]    │ &lt;-- Normally Open (Optional: Dash trip warning light)
+         └────────────┘</pre>
+      <ul style="margin-left:1.2rem; font-size:0.92rem;">
+        <li><strong>Mount Vertical Only:</strong> Reset button must face straight up.</li>
+        <li><strong>Solid Metal Only:</strong> Bolt firmly to the front cab bulkhead behind the dashboard or the under-seat battery box / heel board. Do not mount to plastic or loose brackets.</li>
+        <li><strong>Accessible:</strong> Keep within reach so you can push the reset button down if a hard pothole trips it.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Phase 4: Mandatory Safety &amp; Leak Checks</h2>
+      <div class="step-item">
+        <h4>Safety Test 1 &mdash; Key ON, Engine OFF</h4>
+        <p style="font-size:0.92rem;">Turn the ignition key to ON without cranking. The electric pump <strong>must NOT run</strong>.</p>
+      </div>
+      <div class="step-item">
+        <h4>Safety Test 2 &mdash; Cranking / Priming</h4>
+        <p style="font-size:0.92rem;">Crank the engine. The pump <strong>must run</strong> via the diode-protected starter bypass wire and prime the carburettor.</p>
+      </div>
+      <div class="step-item">
+        <h4>Safety Test 3 &mdash; Impact Trip Test</h4>
+        <p style="font-size:0.92rem;">Once the engine is idling, tap/bump the inertia switch firmly. Power to the pump must cut immediately and the engine should stall. Push the top button to reset.</p>
+      </div>
+      <div class="step-item">
+        <h4>Leak Inspection</h4>
+        <p style="font-size:0.92rem;">Visually and manually inspect every hose clamp, vapor separator spigot, filter join, and tank breather connection for weeping fuel while the engine is running.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    1989 VW T25 (1.9L DG) Workflow &amp; Wiring Reference
+  </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gantt Chart - 1989 VW T25 (1.9L DG) Fuel Overhaul</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>2. Weekend Project Gantt Chart</h1>
+      <p>12-hour two-day schedule (working on jack stands at home)</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="01-shopping-list.html">1. Shopping List</a>
+      <a href="02-gantt-chart.html" class="active">2. Gantt Chart</a>
+      <a href="03-workflow-19dg.html">3. 1.9L DG Workflow</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2>Day 1: Tank, Lines &amp; Pump (6.5 Hours)</h2>
+      <p style="font-size:0.88rem; color:#4b5563; margin-bottom:0.75rem;">Swipe horizontally on mobile to view the full timeline.</p>
+      <div class="table-wrap">
+        <div class="gantt-grid">
+          <div class="gantt-header">Task</div>
+          <div class="gantt-header">09:00</div>
+          <div class="gantt-header">10:00</div>
+          <div class="gantt-header">11:00</div>
+          <div class="gantt-header">12:00</div>
+          <div class="gantt-header">13:00</div>
+          <div class="gantt-header">14:00</div>
+          <div class="gantt-header">15:00&ndash;15:30</div>
+
+          <div class="gantt-label">1. Disconnect battery &amp; drain tank</div>
+          <div class="gantt-cell" style="grid-column: 2 / span 1;"><div class="gantt-bar">1.0h</div></div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+          <div class="gantt-label">2. Drop tank &amp; remove arch breathers</div>
+          <div class="gantt-cell"></div>
+          <div class="gantt-cell" style="grid-column: 3 / span 2;"><div class="gantt-bar">1.5h</div></div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+          <div class="gantt-label">3. Inspect tank, fit grommets &amp; valves</div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div>
+          <div class="gantt-cell" style="grid-column: 4 / span 2; margin-left: 50%;"><div class="gantt-bar">1.0h</div></div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+          <div class="gantt-label">4. Reinstall tank &amp; filler neck boot</div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+          <div class="gantt-cell" style="grid-column: 5 / span 2; margin-left: 50%;"><div class="gantt-bar">1.5h</div></div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+          <div class="gantt-label">5. Mount electric pump &amp; inline filter</div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+          <div class="gantt-cell" style="grid-column: 7 / span 2;"><div class="gantt-bar">1.5h</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Day 2: Engine Bay, Wiring &amp; Safety Test (5.5 Hours)</h2>
+      <div class="table-wrap">
+        <div class="gantt-grid" style="grid-template-columns: 220px repeat(6, 1fr);">
+          <div class="gantt-header">Task</div>
+          <div class="gantt-header">09:00</div>
+          <div class="gantt-header">10:00</div>
+          <div class="gantt-header">11:00</div>
+          <div class="gantt-header">12:00</div>
+          <div class="gantt-header">13:00</div>
+          <div class="gantt-header">14:00&ndash;14:30</div>
+
+          <div class="gantt-label">1. Remove mech pump, fit blanking plate &amp; pot</div>
+          <div class="gantt-cell" style="grid-column: 2 / span 2;"><div class="gantt-bar day2">1.5h</div></div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+          <div class="gantt-label">2. Run 5.5mm E10 hoses &amp; ABA clips</div>
+          <div class="gantt-cell"></div>
+          <div class="gantt-cell" style="grid-column: 3 / span 2; margin-left:50%;"><div class="gantt-bar day2">1.5h</div></div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+          <div class="gantt-label">3. Mount inertia &amp; 2-pin oil switch</div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+          <div class="gantt-cell" style="grid-column: 5 / span 1;"><div class="gantt-bar day2">1.0h</div></div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div>
+
+          <div class="gantt-label">4. Wire 4-pin relay, diode bypass &amp; fuse</div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+          <div class="gantt-cell" style="grid-column: 6 / span 1;"><div class="gantt-bar day2">1.0h</div></div>
+          <div class="gantt-cell"></div>
+
+          <div class="gantt-label">5. Prime, leak check &amp; safety trip test</div>
+          <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+          <div class="gantt-cell" style="grid-column: 7 / span 1;"><div class="gantt-bar test">0.5h</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Schedule Notes</h2>
+      <ul style="margin-left: 1.2rem; font-size:0.92rem;">
+        <li>Allow extra buffer time if fuel tank strap bolts are seized—soak them with penetrating oil the evening before Day 1.</li>
+        <li>Have a drain pan and fuel-safe jerry cans ready before dropping the tank.</li>
+        <li>Do not skip the final 30-minute safety trip test on Day 2 before driving the van.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    1989 VW T25 (1.9L DG) Weekend Schedule
+  </footer>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping List - 1989 VW T25 (1.9L DG) Fuel Overhaul</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>1. Shopping List &amp; Bill of Materials</h1>
+      <p>1989 VW T25 (1.9L DG Carburettor) &mdash; Tap checkboxes to track your order</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a href="01-shopping-list.html" class="active">1. Shopping List</a>
+      <a href="02-gantt-chart.html">2. Gantt Chart</a>
+      <a href="03-workflow-19dg.html">3. 1.9L DG Workflow</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <h2 style="border:none; margin:0; padding:0;">Checklist Progress</h2>
+        <div>
+          <span id="progress-text" style="font-size:0.9rem; font-weight:600; margin-right:0.75rem;">0 / 0 items</span>
+          <button class="btn btn-secondary" onclick="resetChecklist()">Reset</button>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>A. Fuel Tank, Breathers &amp; Engine Bay Hardware</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="check-col">Done</th>
+              <th>Qty</th>
+              <th>Component</th>
+              <th>Part / Serial No.</th>
+              <th>Notes / Brand</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t1"></td>
+              <td>3x</td>
+              <td>Tank Top Breather Grommets</td>
+              <td><code>251 201 147 A</code></td>
+              <td>OE VW / Heritage</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t2"></td>
+              <td>2x</td>
+              <td>Breather Gravity / Rollover Valves</td>
+              <td><code>251 201 301</code></td>
+              <td>Fits top grommets (OE VW / JP Group)</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t3"></td>
+              <td>1x</td>
+              <td>Fuel Filler Neck Rubber Boot</td>
+              <td><code>251 201 139</code></td>
+              <td>Body-to-filler neck seal (Brickwerks / Heritage)</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t4"></td>
+              <td>1x</td>
+              <td>Fuel Gauge Sender Gasket</td>
+              <td><code>113 919 133 A</code></td>
+              <td>Sender unit O-ring (Meyle / OE VW)</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t5"></td>
+              <td>4x</td>
+              <td>Arch Expansion Tank Grommets</td>
+              <td><code>251 201 147</code></td>
+              <td>Wheel arch breather tanks (Heritage / Brickwerks)</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t6"></td>
+              <td>1x</td>
+              <td>Fuel Tank (3-Pipe) <em>[If rusty]</em></td>
+              <td><code>251 201 075 AH</code></td>
+              <td>60L Steel Tank (JP Group / Meyle)</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t7"></td>
+              <td>1x</td>
+              <td>Mechanical Pump Blanking Plate &amp; Gasket</td>
+              <td><code>021 127 313</code></td>
+              <td>Covers crankcase hole after removing mech pump</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t8"></td>
+              <td>1x</td>
+              <td>Vapor Separator (Vapour Pot)</td>
+              <td><code>026 127 177 B</code></td>
+              <td>3-way pot (Pierburg / Topran)</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="t9"></td>
+              <td>1x</td>
+              <td>Metal Inline Fuel Filter (8mm spigots)</td>
+              <td><code>WK 613</code></td>
+              <td>Mann-Filter / Bosch (mount under chassis)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>B. Ethanol-Safe Hoses &amp; Clamps</h2>
+      <div class="tip-box">
+        Avoid worm-drive (Jubilee) clamps on fuel lines&mdash;their slots bite into the rubber. Use smooth-bore mini fuel hose clips (ABA / Norma).
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="check-col">Done</th>
+              <th>Qty</th>
+              <th>Component</th>
+              <th>Spec / Size</th>
+              <th>Recommended Brand</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="h1"></td>
+              <td>4.0m</td>
+              <td>Main Fuel Hose (E10/E100 Safe)</td>
+              <td><code>5.5mm ID</code> DIN 73379-3E</td>
+              <td>Cohline 2240 / Gates Barricade</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="h2"></td>
+              <td>3.0m</td>
+              <td>Tank Breather Hose</td>
+              <td><code>5.0mm ID</code> NBR/Textile</td>
+              <td>Cohline</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="h3"></td>
+              <td>1.0m</td>
+              <td>Large Cross-Over Breather Hose</td>
+              <td><code>12.0mm ID</code></td>
+              <td>Cohline</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="h4"></td>
+              <td>16x</td>
+              <td>Smooth-Bore Mini Fuel Hose Clips</td>
+              <td><code>10mm&ndash;12mm</code></td>
+              <td>ABA / Norma</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="h5"></td>
+              <td>4x</td>
+              <td>Smooth-Bore Breather Clips</td>
+              <td><code>17mm&ndash;19mm</code></td>
+              <td>ABA / Norma</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>C. Dual Safety-Switch Electrical Kit</h2>
+      <p style="font-size:0.88rem; color:#4b5563; margin-bottom:0.5rem;"><em>Note: Your low-pressure electric fuel pump is excluded as already owned.</em></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="check-col">Done</th>
+              <th>Qty</th>
+              <th>Component</th>
+              <th>Part / Spec</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="e1"></td>
+              <td>1x</td>
+              <td>Inertia Cut-Off Switch + Pigtail Plug</td>
+              <td><code>1L2T-9341-AA</code></td>
+              <td>Ford OEM (or Webcon WFS001 kit)</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="e2"></td>
+              <td>1x</td>
+              <td>2-Pin Normally-Open Oil Pressure Switch</td>
+              <td><code>Holley 12-801</code></td>
+              <td>Verify thread pitch (1.9 DG typically M10x1)</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="e3"></td>
+              <td>1x</td>
+              <td>Standard 4-Pin 12V 30A Relay + Socket</td>
+              <td>Bosch / Durite</td>
+              <td>Controls main power to pump</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="e4"></td>
+              <td>1x</td>
+              <td>Inline Blade Fuse Holder + 5A &amp; 7.5A Fuses</td>
+              <td>Standard blade</td>
+              <td>For Pin 30 constant battery feed</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="e5"></td>
+              <td>1x</td>
+              <td>1N4005 Rectifier Diode</td>
+              <td><code>1N4005</code></td>
+              <td>For starter solenoid (Term 50) priming bypass</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="e6"></td>
+              <td>3m</td>
+              <td>Thin-Wall Power Cable (Red/Black)</td>
+              <td><code>2.0 mm&sup2;</code> (14 AWG)</td>
+              <td>Main pump power &amp; ground</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="e7"></td>
+              <td>5m</td>
+              <td>Thin-Wall Trigger Cable</td>
+              <td><code>1.5 mm&sup2;</code> (16 AWG)</td>
+              <td>Switch &amp; relay trigger wiring</td>
+            </tr>
+            <tr>
+              <td class="check-col"><input type="checkbox" data-id="e8"></td>
+              <td>1 pack</td>
+              <td>Heat-Shrink Crimp Terminals &amp; Ring Lugs</td>
+              <td>Assorted</td>
+              <td>Clean chassis earth points &amp; relay spade ends</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Checklist state is saved locally in your browser.
+  </footer>
+
+  <script>
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][data-id]');
+    const storageKey = 't25_19dg_shopping_list';
+
+    function loadState() {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      checkboxes.forEach(cb => {
+        cb.checked = !!saved[cb.dataset.id];
+        toggleRow(cb);
+      });
+      updateProgress();
+    }
+
+    function saveState() {
+      const state = {};
+      checkboxes.forEach(cb => { state[cb.dataset.id] = cb.checked; });
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function toggleRow(cb) {
+      const row = cb.closest('tr');
+      if (row) row.classList.toggle('checked', cb.checked);
+    }
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-text').textContent = done + ' / ' + total + ' items (' + pct + '%)';
+      document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    function resetChecklist() {
+      if (confirm('Clear all checked items?')) {
+        checkboxes.forEach(cb => { cb.checked = false; toggleRow(cb); });
+        saveState();
+      }
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        toggleRow(cb);
+        saveState();
+      });
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
